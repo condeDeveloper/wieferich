@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wieferich"
+version = "1.0.0"
+description = "Primos de Wieferich em toda base de 2 a 100: so 1093 e 3511 na base 2 ate 10^9, o menor de cada base conferido com a OEIS, e a heuristica do log log que acerta a soma"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "condeDeveloper" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.scripts]
+wieferich = "wieferich.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["wieferich*"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q -m 'not pesado'"
+markers = ["pesado: casos grandes, rodados uma vez no job das tabelas"]
